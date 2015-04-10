@@ -6,7 +6,7 @@ Better yet, you can make it part of your Continuous Integration build. All build
 
 ## Gradle ##
 
-The easiest is to use the [[RADL plugin for Gradle]]]. Alternatively, you can execute the tool class using the `JavaExec` task or via `ant.java`.
+The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execute the tool class using the `JavaExec` task or via `ant.java`.
 
 
 ## Maven ##
