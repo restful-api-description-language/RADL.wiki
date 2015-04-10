@@ -68,3 +68,5 @@ Additional annotation processors that help build the resource model
 The classpath for compiling the Java source
 * `java.version`  
 The Java version of the code to process
+* `source.code.management.system`
+The source code management system used to store the source code. The default is `default`, which doesn't do anything. The only other supported value is `p4`, which calls appropriate Perforce commands to edit and delete source files.
