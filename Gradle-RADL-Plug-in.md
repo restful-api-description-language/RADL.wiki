@@ -4,7 +4,9 @@ The RADL Gradle plug-in is available from Bintray's [jCenter](http://gradle.org/
 
     buildSrc {
       repositories {
-        jcenter()
+        jcenter { 
+          url 'https://dl.bintray.com/radl/RADL/'
+        }
       }
       dependencies {
         classpath "radl:radl-gradle:$radlGradleVersion"
