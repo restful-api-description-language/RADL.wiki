@@ -11,9 +11,49 @@ The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execut
 
 ## Maven ##
 
-You can execute the tool class using the [maven-exec-plugin](http://mojo.codehaus.org/exec-maven-plugin/). More native support for Maven is on the roadmap. Contributions from the community are welcome!
+Native support for Maven is on the roadmap. Contributions from the community are welcome :wink:
+
+In the meantime, you can use the [exec-maven-plugin](http://mojo.codehaus.org/exec-maven-plugin/). We'll give the example of [[Extracting RADL from Java code]]. Add the following dependency to your `pom.xml`:
+
+    <dependency>
+      <groupId>radl</groupId>
+      <artifactId>radl-core</artifactId>
+      <version>1.0.10</version>
+    </dependency>
+
+Also add the following plug-in to your `pom.xml`:
+
+    <plugin>
+      <groupId>org.codehaus.mojo</groupId>
+      <artifactId>exec-maven-plugin</artifactId>
+      <version>1.4.0</version>
+      <executions>
+        <execution>
+          <phase>install</phase> <!-- Or maybe 'compile' -->
+           <goals>
+             <goal>exec</goal>
+           </goals>
+         </execution>
+       </executions>
+       <configuration>
+         <executable>java</executable>
+         <arguments>
+           <argument>-classpath</argument>
+           <classpath/>
+           <argument>radl.java.extraction.FromJavaRadlExtractor</argument>
+           <argument>@extract-radl.properties</argument>
+         </arguments>
+       </configuration>
+    </plugin>
+
+Add a file `extract-radl.properties` in the same directory as your `pom.xml` with the following contents:
+
+    service.name=<your service>
+    base.dir=./src/main/java
+    radl.file=./<your service>.radl
+    java.version=1.7 # Or whatever version you're using
 
 
 ## Ant ##
 
-You can execute the tool class using the [java](https://ant.apache.org/manual/Tasks/java.html) task, using the `args` and `classpath` properties to provide the necessary information. Ant doesn't really help you with getting the `radl-java` jar downloaded, but you're probably already using [Ivy](http://ant.apache.org/ivy/) for that.
+You can execute the tool class using the [java](https://ant.apache.org/manual/Tasks/java.html) task, using the `args` and `classpath` properties to provide the necessary information. Ant doesn't really help you with getting the `radl-core` jar downloaded, but you're probably already using [Ivy](http://ant.apache.org/ivy/) for that.
