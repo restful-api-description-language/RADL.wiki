@@ -52,21 +52,21 @@ The `radl.java.extraction.FromJavaRadlExtractor` class implements extracting RAD
 
 The following arguments are supported in the arguments file:
 
-* `service.name`  
+* `service.name` (required)
 The value of the `name` attribute of the service element in the generated RADL file
-* `base.dir`  
+* `base.dir` (required)
 The root of the directory tree to process
-* `radl.file`  
+* `radl.file` (required)
 The location of the RADL file to generate or update
-* `configuration.file`  
+* `configuration.file` (optional)
 Properties file containing any of the configuration properties documented above
-* `extra.source`  
+* `extra.source` (optional)
 Source outside the base directory that also should be processed. This is a list of files separated by the platform path separator (`;` on Windows and `:` on *nix)
-* `extra.processors`  
+* `extra.processors` (optional)
 Additional annotation processors that help build the resource model
-* `classpath`  
+* `classpath` (required)
 The classpath for compiling the Java source
-* `java.version`  
-The Java version of the code to process
+* `java.version` (optional)
+The Java version of the code to process. The default is `1.6`.
 * `source.code.management.system`
 The source code management system used to store the source code. The default is `default`, which doesn't do anything. The only other supported value is `p4`, which calls appropriate Perforce commands to edit and delete source files.
