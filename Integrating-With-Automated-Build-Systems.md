@@ -11,9 +11,9 @@ The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execut
 
 ## Maven ##
 
-Native support for Maven is on the roadmap. Contributions from the community are welcome :wink:
+Native support for Maven is on the roadmap. Contributions from the community are welcome :wink: In the meantime, you can use the [exec-maven-plugin](http://mojo.codehaus.org/exec-maven-plugin/).
 
-In the meantime, you can use the [exec-maven-plugin](http://mojo.codehaus.org/exec-maven-plugin/). We'll give the example of [[Extracting RADL from Java code]]. Add the following dependency to your `pom.xml`:
+We'll give the example of [[Extracting RADL from Java code]]. Add the following dependency to your `pom.xml`:
 
     <dependency>
       <groupId>radl</groupId>
