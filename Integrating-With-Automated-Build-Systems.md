@@ -19,6 +19,7 @@ We'll give the example of [[Extracting RADL from Java code]]. Add the following 
       <groupId>radl</groupId>
       <artifactId>radl-core</artifactId>
       <version>1.0.10</version>
+      <scope>provided</scope>
     </dependency>
 
 Also add the following plug-in to your `pom.xml`:
