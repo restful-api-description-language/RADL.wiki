@@ -38,6 +38,7 @@ Also add the following plug-in to your `pom.xml`:
        </executions>
        <configuration>
          <executable>java</executable>
+         <classpathScope>compile</classpathScope>
          <arguments>
            <argument>-classpath</argument>
            <classpath/>
