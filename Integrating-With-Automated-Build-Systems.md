@@ -4,6 +4,8 @@ You could run the RADL extraction or Java generation tools from the command line
 
 Better yet, you can make it part of your Continuous Integration build. All build systems have a way of running a Java class and providing arguments and the classpath, so that shouldn't be a problem. Below we give  instructions for the most popular build systems for Java in use in today.
 
+If you are just generating HTML documentation, and can run an XSLT processor in your build system, you can simply run the `radl2html.xsl` transform.  If you are extracting RADL from code or generating code from RADL, then RADL plugins will make your life simpler.
+
 ## Gradle ##
 
 The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execute the tool class using the `JavaExec` task or via `ant.java`.
