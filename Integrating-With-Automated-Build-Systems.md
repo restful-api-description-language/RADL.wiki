@@ -6,6 +6,8 @@ Better yet, you can make it part of your Continuous Integration build. All build
 
 If you are just generating HTML documentation, and can run an XSLT processor in your build system, you can simply run the `radl2html.xsl` transform.  If you are extracting RADL from code or generating code from RADL, then RADL plugins will make your life simpler.
 
+The exact instructions depend on the build system that you use, but all need to [download artifacts from Bintray](https://bintray.com/package/buildSettings?pkgPath=%2Fradl%2FRADL%2Fradl-core).
+
 ## Gradle ##
 
 The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execute the tool class using the `JavaExec` task or via `ant.java`.
