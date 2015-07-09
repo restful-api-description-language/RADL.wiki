@@ -17,5 +17,5 @@ Releases can only be made by committers.
 * Update the version number in `gradle.properties` for the module you want to release (e.g. `radl-core`)
 * Commit the change
 * Create a new tag for that commit
-* Push the changes - use `git push --tag` to ensure that the new tag is also pushed
+* Push to the git repository using `git push --tag` to ensure that the new tag is also pushed
 * The build in Travis will create a new [GitHub release](https://github.com/restful-api-description-language/RADL/releases) and also push the artifacts to [Bintray](https://bintray.com/radl)
