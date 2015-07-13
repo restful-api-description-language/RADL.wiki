@@ -15,11 +15,9 @@ The easiest is to use the [[Gradle RADL Plug-in]]. Alternatively, you can execut
 
 ## Maven ##
 
-Native support for Maven is on the roadmap. Contributions from the community are welcome :wink: In the meantime, you can use the [exec-maven-plugin](http://mojo.codehaus.org/exec-maven-plugin/).
+The [[Maven RADL plugin]] is available for automated build with Maven.
 
-First you need to set up the Bintray repository for RADL. Use this [`settings.xml`](https://bintray.com/repo/downloadMavenRepoSettingsFile/downloadSettings?repoPath=%2Fradl%2FRADL) file.
-
-We'll give the example of [[Extracting RADL from Java code]]. Add the following dependency to your `pom.xml`:
+Alternatively, you can execute the tool class using the `exec-maven-plugin`. We'll give the example of [[Extracting RADL from Java code]]. Add the following dependency to your `pom.xml`:
 
     <dependency>
       <groupId>radl</groupId>
