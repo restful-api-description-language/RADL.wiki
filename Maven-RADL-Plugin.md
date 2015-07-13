@@ -20,7 +20,7 @@ The RADL Gradle plug-in is available from Bintray's jCenter:
     </build>
     <pluginRepositories>
         <pluginRepository>
-             <id>bin-tray-radl</id>
+             <id>bintray-radl</id>
             <name>BinTray Maven Repository</name>
             <url>http://dl.bintray.com/radl/RADL/</url>
         </pluginRepository>
@@ -145,10 +145,10 @@ See [[Generating Java Code From RADL]] for an overview of the process.
                 <!-- optionally, configure with default parameters -->
                 <radlDirName>${project.build.directory}/radl</radlDirName>
                 <serviceName>${project.name}</serviceName>
-                <baseDir>${basedir}/radl</baseDir>
+                <baseDir>${basedir}</baseDir>
                 <packagePrefix>radl.sample.rest.server</packagePrefix>
                 <relativeGeneratedSourceDir>${project.build.directory}/generated-src/java</relativeGeneratedSourceDir>
-                <relativeGeneratedManualSourceDir>${project.build.directory}/generated-src/java</relativeGeneratedManualSourceDir>
+                <relativeGeneratedManualSourceDir>${project.build.directory}/generated-src/manual</relativeGeneratedManualSourceDir>
                 <scm>default</scm>
             </configuration>
         </executions>
