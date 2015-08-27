@@ -48,7 +48,9 @@ Whether to simplify resource names. Default is `true`.
 
 ## Running the Extraction Tool ##
 
-The `radl.java.extraction.FromJavaRadlExtractor` class implements extracting RADL from Java code. Due to the number and size of the arguments, it's best to use an *arguments file*: provide one argument that starts with `@` and ends with the name of a file that contains the arguments. For example, `@extraction.properties`. The arguments file should follow the Java [Properties](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html) file format.
+The `radl.java.extraction.FromJavaRadlExtractor` class implements extracting RADL from Java code. You can run this class directly, or [integrate the extraction into your automated build](https://github.com/restful-api-description-language/RADL/wiki/Integrating-With-Automated-Build-Systems).
+
+Due to the number and size of the arguments, it's best to use an *arguments file*: provide one argument that starts with `@` and ends with the name of a file that contains the arguments. For example, `@extraction.properties`. The arguments file should follow the Java [Properties](http://docs.oracle.com/javase/7/docs/api/java/util/Properties.html) file format.
 
 The following arguments are supported in the arguments file:
 
