@@ -58,8 +58,21 @@ Add a file `extract-radl.properties` in the same directory as your `pom.xml` wit
     base.dir=./src/main/java
     radl.file=./<your service>.radl
     java.version=1.7 # Or whatever version you're using
+    classpath=<class path of all source code and their dependencies>
 
+Note, for a Maven project, the convenient way to generate the full classpath is to run maven `dependency` tool:
+* Go to the root directory of the Maven project
+* Run `mvn dependency:build-classpath` in command-line
+* Copy the output of the classpath to the property `classpath=` of the file `extract-radl.properties`
 
 ## Ant ##
 
 You can execute the tool class using the [java](https://ant.apache.org/manual/Tasks/java.html) task, using the `args` and `classpath` properties to provide the necessary information. Ant doesn't really help you with getting the `radl-core` jar downloaded, but you're probably already using [Ivy](http://ant.apache.org/ivy/) for that.
+
+## Java Call ##
+If you do not use any build tools, you are also able to run the RADL tool in Java code. Below is the example.
+
+    FromJavaRadlExtractor radlFromJavaExtractor = new FromJavaRadlExtractor();
+    // argumentFile = extract-radl.properties
+    radlFromJavaExtractor.run(
+          new Arguments(new String[] { "@" + argumentFile.getAbsolutePath() }));
