@@ -28,17 +28,16 @@ The RADL Gradle plug-in is available from Bintray's jCenter:
 
 You can either hard-code the version of the plug-in, or follow the above example an add a property to 'radl.plugin.version':
 
-    radl-maven.plugin.version=1.0.3
+    radl-maven.plugin.version=1.0.4
 
 # Maven Tasks #
 
 The plug-in adds the following tasks to your build:
 
 * `validateRadl` validates RADL files against the schema and against additional guidelines
-* `radl2docs` transform RADL files into HTML-based documentation
+* `radl2docs` transforms RADL files into HTML-based documentation
 * `radl2spring` generates Spring server code from RADL files
-
-_NOTE: The task 'extractRadlFromCode' is on the roadmap. See [[Extracting RADL from Java code]] for an overview of the process._
+* `radlFromCode` extracts RADL from Spring based or JAX-RS based REST API source code
 
 See the following sections for more detail.
 
@@ -154,6 +153,44 @@ See [[Generating Java Code From RADL]] for an overview of the process.
         </executions>
     </plugin>
 
+## Extracting RADL From Java Code ##
+
+See [[Extracting RADL from Java code]] for an overview of the process. 
+
+**Goal**
+* `radlFromCode`
+
+**Available configuration parameters**
+* `serviceName` 
+* `srcDir` 
+* `docsDir` 
+* `classpathScope` 
+* `configurationFile` 
+* `argumentFile` 
+
+**Sample usages**
+
+    <plugin>
+        <groupId>radl</groupId>
+        <artifactId>radl-maven</artifactId>
+        <version>${radl-maven.plugin.version}</version>
+        <executions>
+            <execution>
+                <id>process-radl</id>
+                <goals>
+                    <goal>radlFromCode</goal>
+                </goals>
+            </execution>
+            <configuration>
+                <!-- optionally, configure with default parameters -->
+                <serviceName>${project.name}</serviceName>
+                <baseDir>${basedir}/src/main/java</baseDir>
+                <docsDir>${project.build.directory}/radl</docsDir>
+                <classpathScope>runtime</classpathScope>
+            </configuration>
+        </executions>
+    </plugin>
+
 # Configuration #
 
 The plug-in adds the `radl` project extension to your Maven project with the following properties:
@@ -168,3 +205,6 @@ The plug-in adds the `radl` project extension to your Maven project with the fol
 * `relativeGeneratedSourceDir` The relative directory path where the generated source codes are put. This set of codes do not need further manual work.
 * `relativeGeneratedManualSourceDir` The relative directory path where the generated source codes are put. This set of codes need further manual work.
 * `scm` The source code management system to use. Defaults to `default`. The only other valid value is `p4` for Perforce.
+* `classpathScope` The classpath scope which is used for the compilation of the RADL extraction from code. Available values are: `runtime`, `compile`, `test` and `system`. Defaults to `runtime`.
+* `configurationFile` The configuration properties file specified for the RADL extraction from Java code. When the configuration file is set, other properties in the maven plugin configuration are ignored. See [[Extracting RADL from Java code]] for the details.
+* `argumentFile` The argument properties file specified for the RADL extraction from Java code. When the configuration file is set, other properties in the maven plugin configuration are ignored. See [[Extracting RADL from Java code]] for the details.
