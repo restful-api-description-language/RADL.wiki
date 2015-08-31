@@ -206,5 +206,5 @@ The plug-in adds the `radl` project extension to your Maven project with the fol
 * `relativeGeneratedManualSourceDir` The relative directory path where the generated source codes are put. This set of codes need further manual work.
 * `scm` The source code management system to use. Defaults to `default`. The only other valid value is `p4` for Perforce.
 * `classpathScope` The classpath scope which is used for the compilation of the RADL extraction from code. Available values are: `runtime`, `compile`, `test` and `system`. Defaults to `runtime`.
-* `argumentFile` The argument properties file specified for the RADL extraction from Java code. When the configuration file is set, other properties in the maven plugin configuration are ignored. See [[Extracting RADL from Java code]] for the details.
+* `argumentFile` The argument properties file specified for the RADL extraction from Java code. When the configuration file is set, other parameters in the maven plugin configuration are merged. See [[Extracting RADL from Java code]] for the details.
 * `configurationFile` The configuration properties file specified for the RADL extraction from Java code. See [[Extracting RADL from Java code]] for the details.
