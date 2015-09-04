@@ -1,12 +1,12 @@
 # Using the RADL Maven Plug-in #
-The RADL Gradle plug-in is available from Bintray's jCenter:
+The RADL Maven plug-in is available from Bintray's jCenter:
 
     <build>
         <plugins>
             <plugin>
                 <groupId>radl</groupId>
                 <artifactId>radl-maven</artifactId>
-                <version>${radl-maven.plugin.version}</version>
+                <version>${radl-maven.version}</version>
                 <executions>
                     <execution>
                         <id>process-radl</id>
@@ -26,9 +26,9 @@ The RADL Gradle plug-in is available from Bintray's jCenter:
         </pluginRepository>
     </pluginRepositories>
 
-You can either hard-code the version of the plug-in, or follow the above example an add a property to 'radl.plugin.version':
+You can either hard-code the version of the plug-in, or follow the above example an add a property to 'radl-maven.plugin.version':
 
-    radl-maven.plugin.version=1.0.4
+    radl-maven.version=1.0.5
 
 # Maven Tasks #
 
@@ -36,8 +36,8 @@ The plug-in adds the following tasks to your build:
 
 * `validateRadl` validates RADL files against the schema and against additional guidelines
 * `radl2docs` transforms RADL files into HTML-based documentation
-* `radl2spring` generates Spring server code from RADL files
-* `radlFromCode` extracts RADL from Spring based or JAX-RS based REST API source code
+* `radl2spring` generates Spring server source code from RADL files
+* `radlFromCode` extracts RADL from Spring based or JAX-RS based REST server source code
 
 See the following sections for more detail.
 
@@ -68,11 +68,13 @@ See [[Validating RADL Descriptions]] for an overview of the process.
                 </goals>
             </execution>
             <configuration>
-                <!-- optionally, configure with default parameters -->
+                <!-- optionally, configure below parameters; sets to default in below samples -->
+                <!--
                 <radlDirName>${project.build.directory}/radl</radlDirName>
                 <serviceName>${project.name}</serviceName>
                 <failOnValidationErrors>true</failOnValidationErrors>
                 <issueFile>${project.build.directory}/radl/radl-issues.xml</issueFile>
+                -->
             </configuration>
         </executions>
     </plugin>
@@ -103,15 +105,17 @@ See [[Generating Documentation]] for an overview of the process.
                 </goals>
             </execution>
             <configuration>
-                <!-- optionally, configure with default parameters -->
+                <!-- optionally, configure below parameters; sets to default in below samples -->
+                <!--
                 <radlDirName>${project.build.directory}/radl</radlDirName>
                 <serviceName>${project.name}</serviceName>
                 <docsDir>${project.build.directory}/radl</docsDir>
+                -->
             </configuration>
         </executions>
     </plugin>
 
-## Generating Java Code ##
+## Generating Java Code From RADL ##
 
 See [[Generating Java Code From RADL]] for an overview of the process. 
 
@@ -141,7 +145,8 @@ See [[Generating Java Code From RADL]] for an overview of the process.
                 </goals>
             </execution>
             <configuration>
-                <!-- optionally, configure with default parameters -->
+                <!-- optionally, configure below parameters; sets to default in below samples -->
+                <!--
                 <radlDirName>${project.build.directory}/radl</radlDirName>
                 <serviceName>${project.name}</serviceName>
                 <baseDir>${basedir}</baseDir>
@@ -149,6 +154,7 @@ See [[Generating Java Code From RADL]] for an overview of the process.
                 <relativeGeneratedSourceDir>${project.build.directory}/generated-src/java</relativeGeneratedSourceDir>
                 <relativeGeneratedManualSourceDir>${project.build.directory}/generated-src/manual</relativeGeneratedManualSourceDir>
                 <scm>default</scm>
+                -->
             </configuration>
         </executions>
     </plugin>
@@ -182,11 +188,13 @@ See [[Extracting RADL from Java code]] for an overview of the process.
                 </goals>
             </execution>
             <configuration>
-                <!-- optionally, configure with default parameters -->
+                <!-- optionally, configure below parameters; sets to default in below samples -->
+                <!--
                 <serviceName>${project.name}</serviceName>
                 <baseDir>${basedir}/src/main/java</baseDir>
                 <docsDir>${project.build.directory}/radl</docsDir>
                 <classpathScope>runtime</classpathScope>
+                -->
             </configuration>
         </executions>
     </plugin>
