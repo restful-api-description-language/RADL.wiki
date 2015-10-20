@@ -1,3 +1,5 @@
+**This is a proposal from Ray. There is not yet consensus that RADL should support the entire document set - see [https://github.com/restful-api-description-language/RADL/issues/48](https://github.com/restful-api-description-language/RADL/issues/48)**
+
 Ideally, the documentation is divided into a couple of different modules, with decreasing levels of abstraction and increasing levels of detail. These different modules should address different stages in the developer's learning cycle:
 
 - The _Getting Started Guide_ should give a high-level overview of what the system is for and why the client developer may want to build a client for it. It should be as short as possible and contain links to more detailed documentation. It should tell the client how to perform one-time actions like acquiring an API key if the API requires one. Finally, it should describe how to build the simplest program that can work with the API, the equivalent of the infamous `Hello, world!` application.
