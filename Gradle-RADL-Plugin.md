@@ -1,6 +1,6 @@
-# Using the RADL Gradle Plug-in #
+# Using the RADL Gradle Plugin #
 
-The RADL Gradle plug-in is available from Bintray's [jCenter](http://gradle.org/docs/current/userguide/userguide_single.html#sub:maven_jcenter):
+The RADL Gradle plugin is available from Bintray's [jCenter](http://gradle.org/docs/current/userguide/userguide_single.html#sub:maven_jcenter):
 
     buildSrc {
       repositories {
@@ -13,17 +13,17 @@ The RADL Gradle plug-in is available from Bintray's [jCenter](http://gradle.org/
       }
     }
 
-You can either hard-code the version of the plug-in, or follow the above example an add a property to `gradle.properties`:
+You can either hard-code the version of the plugin, or follow the above example an add a property to `gradle.properties`:
 
     radlGradleVersion = 1.0.10
 
-With that in place, you can add the plug-in to your build file:
+With that in place, you can add the plugin to your build file:
 
     apply plugin: 'radl-gradle'
 
 # Gradle Tasks #
 
-The plug-in adds the following tasks to your build:
+The plugin adds the following tasks to your build:
 
 * `validateRadl` validates RADL files against the schema and against additional guidelines
 * `generateDocumentationFromRadl` transform RADL files into HTML-based documentation
@@ -50,7 +50,7 @@ See [[Extracting RADL from Java code]] for an overview of the process. This task
 
 # Configuration #
 
-The plug-in adds the `radl` project extension to your Gradle project with the following properties:
+The plugin adds the `radl` project extension to your Gradle project with the following properties:
 
 * `docsDir` The sub-directory of the project build directory into which documentation is generated. Defaults to `docs/rest`.
 * `cssURL` One optional css URL to customize the documentation. Defaults to RADL's default css.
