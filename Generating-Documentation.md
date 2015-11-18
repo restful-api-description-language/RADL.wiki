@@ -8,4 +8,4 @@ The `radl.core.documentation.DocumentationGenerator` class generates HTML docume
 * An optional css URL to customize the style of the documentation
 * One or more RADL files for which to generate documentation
 
-The easiest way to generate documentation in your Continuous Integration build is using the RADL [[Gradle RADL Plug in]]. A [[Maven RADL plugin]] is also available.
+The easiest way to generate documentation in your Continuous Integration build is using the RADL [[Gradle RADL Plug in]] or [[Maven RADL plugin]].
