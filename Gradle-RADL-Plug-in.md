@@ -53,6 +53,7 @@ See [[Extracting RADL from Java code]] for an overview of the process. This task
 The plug-in adds the `radl` project extension to your Gradle project with the following properties:
 
 * `docsDir` The sub-directory of the project build directory into which documentation is generated. Defaults to `docs/rest`.
+* `cssURL` One optional css URL to customize the documentation. Defaults to RADL's default css.
 * `extraClasspath` Additional classpath added to the `classpath` property (see [[Extracting RADL from Java code]]).
 * `extraProcessors` See the `extra.processors` property in [[Extracting RADL from Java code]]
 * `extraSourceDir` See the `extra.source` property in [[Extracting RADL from Java code]]
