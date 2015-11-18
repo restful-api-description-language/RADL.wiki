@@ -88,6 +88,7 @@ See [[Generating Documentation]] for an overview of the process.
 
 **Available configuration parameters**
 * `radlDirName` 
+* `cssURL`
 * `serviceName` 
 * `docsDir`
 
@@ -110,6 +111,7 @@ See [[Generating Documentation]] for an overview of the process.
                 <radlDirName>${project.build.directory}/radl</radlDirName>
                 <serviceName>${project.name}</serviceName>
                 <docsDir>${project.build.directory}/radl</docsDir>
+                <cssURL>file:///local-radl-css-file.css</cssURL>
                 -->
             </configuration>
         </executions>
@@ -206,6 +208,7 @@ The plug-in adds the `radl` project extension to your Maven project with the fol
 * `radlDirName` Location of RADL files. Defaults to `src/main/radl`.
 * `serviceName` The name of the service that the RADL files describe. Defaults to the project's name.
 * `docsDir` The sub-directory of the project build directory into which documentation is generated. Defaults to `target/radl`.
+* `cssURL` One optional css URL to customize the documentation. Defaults to RADL's default css.
 * `issueFile` The output issue file reported by the validation. Defaults to `target/radl/radl-issues.xml`.
 * `failOnValidationErrors` Specifying whether to fail on receiving validation errors or ignore errors. Defaults to `true`, which means to fail on errors.
 * `baseDir` The base project directory to look up sources. Defaults to project's root directory.
