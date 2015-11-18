@@ -1,5 +1,5 @@
-# Using the RADL Maven Plug-in #
-The RADL Maven plug-in is available from Bintray's jCenter:
+# Using the RADL Maven Plugin #
+The RADL Maven plugin is available from Bintray's jCenter:
 
     <build>
         <plugins>
@@ -26,13 +26,13 @@ The RADL Maven plug-in is available from Bintray's jCenter:
         </pluginRepository>
     </pluginRepositories>
 
-You can either hard-code the version of the plug-in, or follow the above example an add a property to 'radl-maven.plugin.version':
+You can either hard-code the version of the plugin, or follow the above example an add a property to 'radl-maven.plugin.version':
 
     radl-maven.version=1.0.5
 
 # Maven Tasks #
 
-The plug-in adds the following tasks to your build:
+The plugin adds the following tasks to your build:
 
 * `validateRadl` validates RADL files against the schema and against additional guidelines
 * `radl2docs` transforms RADL files into HTML-based documentation
@@ -92,7 +92,7 @@ See [[Generating Documentation]] for an overview of the process.
 * `serviceName` 
 * `docsDir`
 
-**Sample usages**
+**Sample Usage**
 
     <plugin>
         <groupId>radl</groupId>
@@ -133,7 +133,7 @@ See [[Generating Java Code From RADL]] for an overview of the process.
 * `relativeGeneratedManualSourceDir` 
 * `scm` 
 
-**Sample usages**
+**Sample Usage**
 
     <plugin>
         <groupId>radl</groupId>
@@ -176,7 +176,7 @@ See [[Extracting RADL from Java code]] for an overview of the process.
 * `configurationFile` 
 * `argumentFile` 
 
-**Sample usages**
+**Sample Usage**
 
     <plugin>
         <groupId>radl</groupId>
@@ -203,7 +203,7 @@ See [[Extracting RADL from Java code]] for an overview of the process.
 
 # Configuration #
 
-The plug-in adds the `radl` project extension to your Maven project with the following properties:
+The plugin adds the `radl` project extension to your Maven project with the following properties:
 
 * `radlDirName` Location of RADL files. Defaults to `src/main/radl`.
 * `serviceName` The name of the service that the RADL files describe. Defaults to the project's name.
